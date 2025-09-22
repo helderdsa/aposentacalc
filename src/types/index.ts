@@ -1,8 +1,54 @@
 export interface CalculationData {
-  currentAge: number;
-  retirementAge: number;
-  currentSalary: number;
-  monthlyContribution: number;
-  expectedReturn: number;
-  inflationRate: number;
+  sexo: 'Homem' | 'Mulher';
+  dataDeNascimento: string;
+  categoria: 'Servidor' | 'Professor';
+  tempoDeContribuicao: {
+    anos: number;
+    meses: number;
+  };
+  dataDeIngressoServicoPublico: string;
+  maisde5AnosNoCargo: boolean;
+}
+
+export interface FormErrors {
+  sexo?: string;
+  dataDeNascimento?: string;
+  categoria?: string;
+  tempoDeContribuicao?: string;
+  dataDeIngressoServicoPublico?: string;
+}
+
+export interface CalculationResult {
+  podeAposentar: boolean;
+  idadeAtual: number;
+  idadeParaAposentar: number;
+  tempoContribuicaoTotal: number;
+  tempoServicoPublico: number;
+  requisitos: {
+    idade: {
+      atual: number;
+      necessaria: number;
+      atende: boolean;
+    };
+    tempoContribuicao: {
+      atual: number;
+      necessario: number;
+      atende: boolean;
+    };
+    tempoServicoPublico: {
+      atual: number;
+      necessario: number;
+      atende: boolean;
+    };
+    tempoNoCargo: {
+      atual: string;
+      necessario: number;
+      atende: boolean;
+    };
+  };
+  tempoRestante?: {
+    anos: number;
+    meses: number;
+    dataAposentadoria: string;
+  };
 }
