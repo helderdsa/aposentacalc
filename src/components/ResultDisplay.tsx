@@ -139,7 +139,7 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, onNewCalculation 
             
             <div className="text-center">
               <div className="text-2xl font-bold text-blue-600">
-                {result.idadeAtual + tempoRestante.anos}
+                {tempoRestante.idadeNaAposentadoria}
               </div>
               <div className="text-sm text-blue-500">Idade na aposentadoria</div>
             </div>
@@ -148,7 +148,7 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, onNewCalculation 
               <div className="text-lg font-semibold text-blue-600">
                 {tempoRestante.dataAposentadoria}
               </div>
-              <div className="text-sm text-blue-500">Data prevista</div>
+              <div className="text-sm text-blue-500">Mês/ano previsto</div>
             </div>
           </div>
         </div>

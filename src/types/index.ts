@@ -50,5 +50,6 @@ export interface CalculationResult {
     anos: number;
     meses: number;
     dataAposentadoria: string;
+    idadeNaAposentadoria: number;
   };
 }

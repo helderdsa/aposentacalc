@@ -38,6 +38,8 @@ export const calculateRetirement = (data: CalculationData): CalculationResult =>
 
   // Calcular tempo restante se não puder aposentar
   let tempoRestante;
+  let idadeNaAposentadoria = idadeAtualExata;
+  
   if (!podeAposentar) {
     const anosRestantesIdade = Math.max(0, requisitos.idade - idadeAtualExata);
     const anosRestantesContribuicao = Math.max(0, requisitos.tempoContribuicao - tempoContribuicaoTotal);
@@ -47,14 +49,34 @@ export const calculateRetirement = (data: CalculationData): CalculationResult =>
     const anos = Math.floor(maiorTempoRestante);
     const meses = Math.round((maiorTempoRestante - anos) * 12);
 
+    // Calcular data de aposentadoria
     const dataAposentadoria = new Date(hoje);
     dataAposentadoria.setFullYear(dataAposentadoria.getFullYear() + anos);
     dataAposentadoria.setMonth(dataAposentadoria.getMonth() + meses);
 
+    // Arredondar para o próximo mês (sempre dia 1)
+    dataAposentadoria.setDate(1);
+    dataAposentadoria.setMonth(dataAposentadoria.getMonth() + 1);
+
+    // Calcular idade exata na data de aposentadoria
+    const anosNaAposentadoria = dataAposentadoria.getFullYear() - nascimento.getFullYear();
+    const jaFezAniversarioNaAposentadoria = dataAposentadoria.getMonth() > nascimento.getMonth() || 
+      (dataAposentadoria.getMonth() === nascimento.getMonth() && dataAposentadoria.getDate() >= nascimento.getDate());
+    
+    idadeNaAposentadoria = jaFezAniversarioNaAposentadoria ? anosNaAposentadoria : anosNaAposentadoria - 1;
+
+    // Formatar data para mostrar apenas mês/ano
+    const mesesNomes = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+    const dataFormatada = `${mesesNomes[dataAposentadoria.getMonth()]}/${dataAposentadoria.getFullYear()}`;
+
     tempoRestante = {
       anos,
       meses,
-      dataAposentadoria: dataAposentadoria.toLocaleDateString('pt-BR')
+      dataAposentadoria: dataFormatada,
+      idadeNaAposentadoria
     };
   }
 
