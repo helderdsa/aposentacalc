@@ -122,7 +122,7 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, onNewCalculation 
             </h3>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="text-center">
               <div className="text-2xl font-bold text-blue-600">
                 {tempoRestante.anos}
@@ -135,6 +135,13 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, onNewCalculation 
                 {tempoRestante.meses}
               </div>
               <div className="text-sm text-blue-500">Meses restantes</div>
+            </div>
+            
+            <div className="text-center">
+              <div className="text-2xl font-bold text-blue-600">
+                {result.idadeAtual + tempoRestante.anos}
+              </div>
+              <div className="text-sm text-blue-500">Idade na aposentadoria</div>
             </div>
             
             <div className="text-center">
