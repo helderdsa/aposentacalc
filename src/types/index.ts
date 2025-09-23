@@ -52,4 +52,48 @@ export interface CalculationResult {
     dataAposentadoria: string;
     idadeNaAposentadoria: number;
   };
+  // Regra de transição com pedágio (apenas para Servidor)
+  regraTransicao?: {
+    podeAposentar: boolean;
+    requisitos: {
+      idade: {
+        atual: number;
+        necessaria: number;
+        atende: boolean;
+      };
+      tempoContribuicao: {
+        atual: number;
+        necessario: number;
+        atende: boolean;
+      };
+      tempoServicoPublico: {
+        atual: number;
+        necessario: number;
+        atende: boolean;
+      };
+      tempoNoCargo: {
+        atual: string;
+        necessario: number;
+        atende: boolean;
+      };
+    };
+    tempoRestante?: {
+      anos: number;
+      meses: number;
+      dataAposentadoria: string;
+      idadeNaAposentadoria: number;
+    };
+    pedagio: {
+      anos: number;
+      meses: number;
+    };
+    tempoFaltanteEm2020: {
+      anos: number;
+      meses: number;
+    };
+    tempoContribuicaoComPedagio: {
+      anos: number;
+      meses: number;
+    };
+  };
 }
