@@ -18,9 +18,11 @@ export const calculateRetirement = (data: CalculationData): CalculationResult =>
   // Converter tempo de contribuição para decimal
   const tempoContribuicaoTotal = data.tempoDeContribuicao.anos + (data.tempoDeContribuicao.meses / 12);
 
-  // Requisitos baseados no sexo (Servidor Geral RN)
+  // Requisitos baseados no sexo e categoria (Servidor Geral ou Professor RN)
   const requisitos = {
-    idade: data.sexo === 'Mulher' ? 60 : 65,
+    idade: data.categoria === 'Professor' ? 
+      (data.sexo === 'Mulher' ? 53 : 58) : 
+      (data.sexo === 'Mulher' ? 60 : 65),
     tempoContribuicao: 25,
     tempoServicoPublico: 10,
     tempoNoCargo: 5

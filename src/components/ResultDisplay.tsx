@@ -10,6 +10,43 @@ interface ResultDisplayProps {
 const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, onNewCalculation }) => {
   const { podeAposentar, requisitos, tempoRestante } = result;
 
+  const getTituloCategoria = () => {
+    // Precisamos acessar a categoria do resultado ou dos dados originais
+    // Por enquanto, vamos inferir pela idade necessária
+    const idadeNecessaria = requisitos.idade.necessaria;
+    const isProfesor = idadeNecessaria === 53 || idadeNecessaria === 58;
+    
+    return isProfesor 
+      ? 'Requisitos para Aposentadoria Voluntária (Professor - RN)'
+      : 'Requisitos para Aposentadoria Voluntária (Servidor Geral - RN)';
+  };
+
+  const getIdadeMinimaPorCategoria = () => {
+    const idadeNecessaria = requisitos.idade.necessaria;
+    const isProfesor = idadeNecessaria === 53 || idadeNecessaria === 58;
+    
+    if (isProfesor) {
+      return 'Professor - Mulher: 53 anos | Homem: 58 anos';
+    }
+    return 'Servidor Geral - Mulher: 60 anos | Homem: 65 anos';
+  };
+
+  const getCategoriaBadge = () => {
+    const idadeNecessaria = requisitos.idade.necessaria;
+    const isProfesor = idadeNecessaria === 53 || idadeNecessaria === 58;
+    
+    return isProfesor ? '🎓 Professor' : '🏢 Servidor Geral';
+  };
+
+  const getCategoriaStyle = () => {
+    const idadeNecessaria = requisitos.idade.necessaria;
+    const isProfesor = idadeNecessaria === 53 || idadeNecessaria === 58;
+    
+    return isProfesor 
+      ? 'bg-purple-100 text-purple-800' 
+      : 'bg-blue-100 text-blue-800';
+  };
+
   const RequirementRow = ({ 
     label, 
     atual, 
@@ -69,12 +106,25 @@ const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, onNewCalculation 
             : 'Você ainda não atende todos os requisitos necessários'
           }
         </p>
+        
+        {/* Indicador da categoria */}
+        <div className="mt-3">
+          <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getCategoriaStyle()}`}>
+            {getCategoriaBadge()}
+          </span>
+        </div>
+      </div>
+
+      {/* Informação sobre requisitos por categoria */}
+      <div className="bg-indigo-50 rounded-lg p-4 mb-6">
+        <h4 className="font-semibold text-indigo-800 mb-2">Requisitos de Idade por Categoria:</h4>
+        <p className="text-indigo-700 text-sm">{getIdadeMinimaPorCategoria()}</p>
       </div>
 
       {/* Detalhamento dos requisitos */}
       <div className="bg-gray-50 rounded-lg p-6 mb-6">
         <h3 className="text-xl font-semibold text-gray-800 mb-4">
-          Requisitos para Aposentadoria Voluntária (Servidor Geral - RN)
+          {getTituloCategoria()}
         </h3>
         
         <div className="space-y-0">
